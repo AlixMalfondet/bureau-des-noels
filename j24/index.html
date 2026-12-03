@@ -144,14 +144,14 @@ footer{padding:17px 15px;text-align:center;font-size:12px;color:#b8c5b7;border-t
 <button type="button" class="archive archive-action" id="startSafir"><b>I</b><strong>Dossier sous surveillance</strong><small>Une pièce conservée au Bureau</small><span id="safirFlag">Examiner cette archive</span></button>
 <div class="archive"><b>II</b><strong>Transfert non confirmé</strong><small>Une piste interrompue au tri</small><span>Sous scellés · montage en cours</span></div>
 </div>
-<div id="safirRecoveredPanel" class="archive-result" hidden>
+<div id="dispatchProof" class="paper" hidden><span class="status ok">Pièce justificative authentifiée</span><h3>Rapprochement des tirages</h3><p>Deux décorations distinctes sont rattachées au même foyer et au même Noël. La régularisation du second envoi ne constitue pas un troisième tirage. L'origine des tirages reste à établir.</p><p class="small muted">Preuve versée au dossier pour la décision de clôture.</p></div><div id="safirRecoveredPanel" class="archive-result" hidden>
   <p><strong>Archive S versée au dossier.</strong> Le feuillet original est désormais disponible à la consultation.</p>
   <button type="button" id="viewSafirDeclaration" class="secondary full">📜 Examiner la déclaration récupérée</button>
 </div>
 <details class="services"><summary>Consulter les autres services du Bureau</summary>
 <div class="service-grid">
 <button type="button" class="service" data-module="archives"><strong>📁 Registre</strong><small>Déclarations déposées</small><span class="flag" data-flag="archives">À consulter</span></button>
-<button type="button" class="service" data-module="expeditions"><strong>📦 Expéditions</strong><small>Livraisons et tirages</small><span class="flag" data-flag="expeditions">À consulter</span></button>
+<button type="button" class="service" data-module="expeditions"><strong>📦 Expéditions</strong><small>Livraisons et tirages</small><span class="flag" data-flag="expeditions">Rapprochement à effectuer</span></button>
 <button type="button" class="service" data-module="conformite"><strong>✓ Conformité</strong><small>Contrôle du foyer</small><span class="flag" data-flag="conformite">À consulter</span></button>
 <button type="button" class="service" data-module="reglementation"><strong>§ Réglementation</strong><small>Textes de procédure</small><span class="flag" data-flag="reglementation">À consulter</span></button>
 <div class="service locked"><strong>🔒 Annexes privées</strong><small>Accès réservé à la Commission</small><span class="flag">Sous scellés</span></div>
@@ -193,16 +193,16 @@ const MODULES=["archives","expeditions","conformite","reglementation"];
 const $=id=>document.getElementById(id);
 const DATA={
  archives:{title:"Service des archives",tag:"Déclarations · Registres",html:'<div class="paper"><h3>Registre du foyer</h3><p>Deux déclarations distinctes sont enregistrées pour le Noël 2026 du même foyer.</p><p class="small muted">La provenance des deux originaux reste à confirmer.</p></div>'},
- expeditions:{title:"Service des expéditions",tag:"Livraisons · Traçabilité",html:'<div class="paper"><h3>Historique des tirages</h3><p>Premier tirage : décoration livrée le 15 décembre.</p><p>Deuxième tirage : livraison régularisée le 20 décembre.</p><p>Les deux tirages concernent le même foyer et le même Noël.</p></div><p class="small muted">Le bordereau papier remis le 20 décembre fait foi.</p>'},
+ expeditions:{title:"Service des expéditions",tag:"Livraisons · Traçabilité",html:"<div class=\"paper\"><h3>Rapprochement des pièces d’expédition</h3><p>Le service a retrouvé plusieurs bulletins candidats. Seuls deux correspondent au bordereau officiel remis au foyer. Les autres sont des propositions de reconstitution non certifiées.</p><p>Présentez les deux bulletins qui peuvent être versés au dossier, puis précisez ce que le bordereau permet d’établir.</p><p class=\"small muted\">Le bordereau papier du 20 décembre fait foi. Les bulletins ne constituent pas une preuve sans lui.</p></div><div id=\"dispatchExercise\"></div>"},
  conformite:{title:"Service de conformité",tag:"Contrôle · Rapport",html:'<div class="paper"><h3>Contrôle précédent</h3><p>Le contrôle de conformité du foyer a été effectué.</p><p class="small muted">L’attestation remise à la fin de l’investigation précédente reste à conserver.</p></div>'},
  reglementation:{title:"Service de réglementation",tag:"Textes · Procédures",html:'<div class="paper"><h3>Règlement applicable</h3><p>Le règlement original a été remis lors de la première intervention au foyer.</p><p>Il constitue le texte de référence pour une éventuelle contestation d’une décision de clôture.</p></div><p class="small muted">Le document papier fait foi.</p>'}
 };
-const fresh=()=>({version:2,authenticated:false,folderOpened:false,visited:[],safirRecovered:false});
+const fresh=()=>({version:2,authenticated:false,folderOpened:false,visited:[],safirRecovered:false,dispatchVerified:false});
 let state=fresh(),storage=true,previousFocus=null;
-try{localStorage.setItem("bdn_j24_ping","1");localStorage.removeItem("bdn_j24_ping");let raw=localStorage.getItem(KEY);if(raw){let p=JSON.parse(raw);if(p&&p.version===2&&typeof p.authenticated==="boolean"&&Array.isArray(p.visited)){state={version:2,authenticated:p.authenticated,folderOpened:p.folderOpened===true,visited:MODULES.filter(k=>p.visited.includes(k)),safirRecovered:p.safirRecovered===true};}}}
+try{localStorage.setItem("bdn_j24_ping","1");localStorage.removeItem("bdn_j24_ping");let raw=localStorage.getItem(KEY);if(raw){let p=JSON.parse(raw);if(p&&p.version===2&&typeof p.authenticated==="boolean"&&Array.isArray(p.visited)){state={version:2,authenticated:p.authenticated,folderOpened:p.folderOpened===true,visited:MODULES.filter(k=>p.visited.includes(k)),safirRecovered:p.safirRecovered===true,dispatchVerified:p.dispatchVerified===true};}}}
 catch(e){storage=false;$("storageNotice").hidden=false;}
 function save(){if(!storage)return;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storage=false;$("storageNotice").hidden=false;}}
-function show(id){SCREENS.forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0);if(id==="discovery")renderFolder();if(id==="dashboard"){renderFlags();renderSafir();}}
+function show(id){SCREENS.forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0);if(id==="discovery")renderFolder();if(id==="dashboard"){renderFlags();renderSafir();$("dispatchProof").hidden=!state.dispatchVerified;}}
 function renderFolder(){const opened=state.folderOpened;$("openFolder").classList.toggle("opened",opened);$("openFolder").disabled=opened;$("openFolder").setAttribute("aria-expanded",String(opened));$("reveal").hidden=!opened;$("folderPrompt").textContent=opened?"Pièces accessibles":"Touchez la chemise pour l'ouvrir.";}
 function renderSafir(){
  const recovered=state.safirRecovered;
@@ -248,14 +248,27 @@ $("safirDocLayer").addEventListener("keydown",e=>{
  if(e.key==="Escape"){e.preventDefault();$("closeSafirDoc").click();}
  if(e.key==="Tab"){const a=[$("closeSafirDoc")];if(a.length===1){e.preventDefault();a[0].focus();}}
 });
-function renderFlags(){MODULES.forEach(k=>{const el=document.querySelector('[data-flag="'+k+'"]');if(el)el.textContent=state.visited.includes(k)?"✓ Consulté":"À consulter";});}
+const DISPATCH_RECORDS=[{"id":"a","title":"Bulletin 31","info":"Tirage 2 · 20/12 · nouveau tirage enregistré","detail":"Création d’une nouvelle décoration. Livraison non attestée."},{"id":"b","title":"Bulletin 42","info":"Tirage 1 · 15/12 · livraison confirmée","detail":"Première décoration réceptionnée."},{"id":"c","title":"Bulletin 57","info":"Tirage 2 · 20/12 · livraison régularisée","detail":"Réception d’une décoration déjà enregistrée, sans création d’un nouveau tirage."},{"id":"d","title":"Bulletin 68","info":"Tirage 1 · 15/12 · livraison régularisée","detail":"Correction d’une réception antérieure."}];
+function dispatchValid(ids,conclusion){return ids.length===2&&ids.includes("b")&&ids.includes("c")&&conclusion==="unknown";}
+function renderDispatch(){
+ const root=$("dispatchExercise");if(!root)return;
+ if(state.dispatchVerified){root.innerHTML='<div class="paper"><span class="status ok">Rapprochement authentifié</span><p>Bulletins 42 et 57 versés au dossier. Deux tirages distincts, même foyer et même Noël. Origine non établie.</p></div>';return;}
+ root.innerHTML='<fieldset style="border:1px solid #718069;border-radius:10px;padding:12px;margin:12px 0"><legend>Bulletins à conserver (deux)</legend>'+DISPATCH_RECORDS.map(r=>'<label class="paper" style="display:flex;gap:12px;align-items:flex-start;font-weight:400"><input type="checkbox" name="dispatchRecord" value="'+r.id+'" style="width:22px;height:22px;flex-shrink:0;accent-color:#e5ca93"><span><strong>'+r.title+'</strong><br>'+r.info+'<br><span class="small muted">'+r.detail+'</span></span></label>').join("")+'</fieldset><fieldset style="border:1px solid #718069;border-radius:10px;padding:12px;margin:12px 0"><legend>Conclusion à verser au dossier</legend><label><input type="radio" name="dispatchConclusion" value="replacement"> Le deuxième tirage remplace le premier.</label><label><input type="radio" name="dispatchConclusion" value="third"> La régularisation a créé un troisième tirage.</label><label><input type="radio" name="dispatchConclusion" value="unknown"> Deux tirages pour le même Noël ; leur origine reste inconnue.</label><label><input type="radio" name="dispatchConclusion" value="authors"> Les deux auteurs sont identifiés par les décorations.</label></fieldset><p id="dispatchFeedback" role="status" aria-live="polite" class="small"></p><button id="dispatchSubmit" class="full" type="button">Verser les preuves au dossier</button><details class="services"><summary>Besoin d’un indice ?</summary><p>Comparez la nature des opérations, pas seulement leurs dates. Une livraison régularisée ne signifie pas qu’un nouveau tirage a été créé.</p></details>';
+ $("dispatchSubmit").addEventListener("click",()=>{
+ const ids=Array.from(root.querySelectorAll('input[name="dispatchRecord"]:checked')).map(x=>x.value);
+ const conclusion=root.querySelector('input[name="dispatchConclusion"]:checked')?.value;
+ if(!dispatchValid(ids,conclusion)){$("dispatchFeedback").textContent=ids.length!==2?"Deux bulletins doivent être retenus.":"Les pièces ou la conclusion ne correspondent pas au bordereau officiel. Vérifiez la nature des opérations et ce que le document permet réellement de prouver.";return;}
+ state.dispatchVerified=true;save();renderDispatch();
+ });
+}
+function renderFlags(){MODULES.forEach(k=>{const el=document.querySelector('[data-flag="'+k+'"]');if(el)el.textContent=k==="expeditions"?(state.dispatchVerified?"✓ Preuve authentifiée":"Rapprochement à effectuer"):(state.visited.includes(k)?"✓ Consulté":"À consulter");});}
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();const code=$("suffix").value.trim().toUpperCase().replace(/\s/g,"");if(code!==VALID){$("loginError").textContent="Référence inconnue. Vérifiez le document officiel remis à votre foyer.";$("suffix").focus();return;}$("loginError").textContent="";state.authenticated=true;save();show("discovery");});
 $("suffix").addEventListener("input",()=>{$("loginError").textContent="";});
 $("hintBtn").addEventListener("click",()=>{$("hint").hidden=!$("hint").hidden;$("hintBtn").setAttribute("aria-expanded",String(!$("hint").hidden));});
 $("openFolder").addEventListener("click",()=>{if(!state.authenticated||state.folderOpened)return;state.folderOpened=true;save();renderFolder();});
 $("toDashboard").addEventListener("click",()=>{if(state.authenticated&&state.folderOpened)show("dashboard");});
 $("resumeBtn").addEventListener("click",()=>show(state.folderOpened?"dashboard":"discovery"));
-document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>{if(!state.authenticated)return;const k=b.dataset.module,d=DATA[k];if(!d)return;if(!state.visited.includes(k))state.visited.push(k);save();$("moduleEyebrow").textContent=d.tag;$("moduleTitle").textContent=d.title;$("moduleBody").innerHTML=d.html;show("module");}));
+document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>{if(!state.authenticated)return;const k=b.dataset.module,d=DATA[k];if(!d)return;if(!state.visited.includes(k))state.visited.push(k);save();$("moduleEyebrow").textContent=d.tag;$("moduleTitle").textContent=d.title;$("moduleBody").innerHTML=d.html;if(k==="expeditions")renderDispatch();show("module");}));
 ["moduleBack","moduleBackBottom"].forEach(id=>$(id).addEventListener("click",()=>show("dashboard")));
 function openReset(){previousFocus=document.activeElement;$("resetDialog").hidden=false;$("resetCancel").focus();}
 function closeReset(){$("resetDialog").hidden=true;if(previousFocus&&typeof previousFocus.focus==="function")previousFocus.focus();previousFocus=null;}
