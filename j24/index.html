@@ -142,7 +142,7 @@ footer{padding:17px 15px;text-align:center;font-size:12px;color:#b8c5b7;border-t
 <p>Deux traces distinctes subsistent dans les locaux du Bureau. Retrouver les pièces originales permettra d'établir leur provenance.</p>
 <div class="archive-grid" aria-label="Deux pistes d'archives">
 <button type="button" class="archive archive-action" id="startSafir"><b>I</b><strong>Dossier sous surveillance</strong><small>Une pièce conservée au Bureau</small><span id="safirFlag">Examiner cette archive</span></button>
-<div class="archive"><b>II</b><strong>Transfert non confirmé</strong><small>Une piste interrompue au tri</small><span>Sous scellés · montage en cours</span></div>
+<button type="button" class="archive archive-action" id="startRubis"><b>II</b><strong>Transfert non confirmé</strong><small>Une piste interrompue au tri</small><span id="rubisFlag">Examiner cette archive</span></button>
 </div>
 <div id="dispatchProof" class="paper" hidden><span class="status ok">Pièce justificative authentifiée</span><h3>Rapprochement des tirages</h3><p>La recherche confirme deux déclarations d’origine distinctes pour les deux décorations du foyer. Leurs auteurs et leurs exigences doivent être authentifiés par les archives.</p><p class="small muted">Preuve versée au dossier pour la décision de clôture.</p></div><div id="safirRecoveredPanel" class="archive-result" hidden>
   <p><strong>Archive S versée au dossier.</strong> Le feuillet original est désormais disponible à la consultation.</p>
@@ -205,11 +205,12 @@ function save(){if(!storage)return;try{localStorage.setItem(KEY,JSON.stringify(s
 function show(id){SCREENS.forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0);if(id==="discovery")renderFolder();if(id==="dashboard"){renderFlags();renderSafir();$("dispatchProof").hidden=!state.dispatchVerified;}}
 function renderFolder(){const opened=state.folderOpened;$("openFolder").classList.toggle("opened",opened);$("openFolder").disabled=opened;$("openFolder").setAttribute("aria-expanded",String(opened));$("reveal").hidden=!opened;$("folderPrompt").textContent=opened?"Pièces accessibles":"Touchez la chemise pour l'ouvrir.";}
 function renderSafir(){
+ let r=false;try{r=JSON.parse(localStorage.getItem("bdn_j24_rubis_v1")||"{}").complete===true}catch{} $("rubisFlag").textContent=r?"✓ Archive R authentifiée · Revenir au tri":"Examiner cette archive";$("startRubis").classList.toggle("recovered",r);
  const recovered=state.safirRecovered;
  $("startSafir").classList.toggle("recovered",recovered);
  $("safirFlag").textContent=recovered?"✓ Archive S authentifiée · Revenir au bureau":"Examiner cette archive";
  $("safirRecoveredPanel").hidden=!recovered;
- $("safirDossierSeal").hidden=!recovered;
+ $("safirDossierSeal").hidden=!recovered&&!r;$("safirDossierSeal").textContent=recovered&&r?"✓ ARCHIVES S ET R AUTHENTIFIÉES · 2 / 2 RÉCUPÉRÉES":r?"✓ ARCHIVE R AUTHENTIFIÉE · 1 / 2 RÉCUPÉRÉE":"✓ ARCHIVE S AUTHENTIFIÉE · 1 / 2 RÉCUPÉRÉE";
  $("safirTopStatus").textContent=recovered?"✓ ARCHIVE S RÉCUPÉRÉE":"ARCHIVE S · ENQUÊTE EN COURS";
 }
 function markSafir(recovered){
@@ -229,7 +230,7 @@ function exitSafir(){
  document.body.classList.remove("in-safir");
  show("dashboard");
 }
-$("startSafir").addEventListener("click",enterSafir);
+$("startSafir").addEventListener("click",enterSafir);$("startRubis").addEventListener("click",()=>{location.href="rubis/";});
 $("leaveSafir").addEventListener("click",exitSafir);
 window.addEventListener("message",e=>{
  if(e.origin!==window.location.origin||e.source!==$("safirFrame").contentWindow)return;
@@ -288,7 +289,7 @@ function closeReset(){$("resetDialog").hidden=true;if(previousFocus&&typeof prev
 $("resetCancel").addEventListener("click",closeReset);
 $("resetDialog").addEventListener("click",e=>{if(e.target===$("resetDialog"))closeReset();});
 $("resetDialog").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();closeReset();}if(e.key==="Tab"){const a=[$("resetConfirm"),$("resetCancel")],i=a.indexOf(document.activeElement);if(!e.shiftKey&&i===1){e.preventDefault();a[0].focus();}else if(e.shiftKey&&i===0){e.preventDefault();a[1].focus();}}});
-$("resetConfirm").addEventListener("click",()=>{closeReset();state=fresh();if(storage)try{localStorage.removeItem(KEY);localStorage.removeItem(SAFIR_KEY);}catch(e){storage=false;$("storageNotice").hidden=false;}$("safirFrame").removeAttribute("src");$("safirLayer").hidden=true;$("safirDocLayer").hidden=true;document.body.classList.remove("in-safir");renderSafir();$("suffix").value="";$("loginError").textContent="";$("hint").hidden=true;$("hintBtn").setAttribute("aria-expanded","false");show("login");});
+$("resetConfirm").addEventListener("click",()=>{closeReset();state=fresh();if(storage)try{localStorage.removeItem(KEY);localStorage.removeItem(SAFIR_KEY);localStorage.removeItem("bdn_j24_rubis_v1");}catch(e){storage=false;$("storageNotice").hidden=false;}$("safirFrame").removeAttribute("src");$("safirLayer").hidden=true;$("safirDocLayer").hidden=true;document.body.classList.remove("in-safir");renderSafir();$("suffix").value="";$("loginError").textContent="";$("hint").hidden=true;$("hintBtn").setAttribute("aria-expanded","false");show("login");});
 try{
  const game=JSON.parse(localStorage.getItem(SAFIR_KEY)||"null");
  if(game&&game.version===1&&game.complete===true&&state.authenticated&&!state.safirRecovered){state.safirRecovered=true;save();}
