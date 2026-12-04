@@ -12,3 +12,6 @@ Originaux : j24/test-safir/assets/safir-declaration-revelee.webp et j24/rubis/as
 Deux déclarations pour même foyer et Noël. Suspensions J15 et J20, bordereau J20. Les chats souhaitent essentiellement passer Noël tous ensemble.
 ## Suite
 Récupérer fond et textes exacts, programmer Commission, tester smartphone, développer révélation finale, tester parcours complet et réinitialisation, vérifier Pages, finaliser supports imprimables. Actualiser ce fichier après chaque étape. Préserver illustrations et sauvegardes locales. Favoriser manipulations intégrées au décor, éviter questionnaires et textes inutilement complexes.
+
+## Vérifications complémentaires
+Règlement papier J11 vérifié visuellement : article 3 — Unicité des déclarations, autorise la fusion des déclarations recevables sous réserve de la compatibilité de leurs exigences indispensables. Molette 1 à 4, réponse 3. Article 4 justifie la confirmation officielle. Ne pas publier le règlement ni son texte sur le site. Fond validé présent dans j24/commission/assets/commission-fond.png (copie identique fond.png). Textes des déclarations encore à vérifier visuellement. Lecture GitHub filtrée privilégiée pour éviter la saturation du contexte.
