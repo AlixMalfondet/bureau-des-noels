@@ -36,3 +36,6 @@ Commit 348851818ca5e33f8140eb5abdd95a46e2f39c38 : document imprimé sous machine
 
 ## V6 Finale validée par utilisateur
 Cadeau : lettre physique remise en main propre, indépendamment du lieu. Annexe confidentielle après impression, enveloppe parchemin avec sceau rouge, ouverture tactile et message Safir/Rubis validé. Pas de bouton de fin. Commit 1427f0324bd66e95ab8ba972b34e8bcd3bb9cbab ; reset annexe ajouté au main. Syntaxe JS Commission vérifiée ; rendu smartphone et déploiement à vérifier. Prochaine étape : test intégral.
+
+## V7 Recette statique
+Refus réglementaire voyant rouge, son et message (b63731c779e55c7048ad0c36c9137f567bdb7a50). Syntaxe des quatre scripts principaux vérifiée. Anomalie reset : clé réelle Safir bdn_2026_test_safir_v1 non effacée, corrigée dans main. Recette interactive smartphone et publication finale restent à confirmer.
