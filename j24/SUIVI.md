@@ -16,13 +16,13 @@ Dossier BN-2026-F024. Audit statique de main : j24/index.html (blob 389d13d866b8
 ## Ressources
 - j24/test-safir/assets/safir-declaration-revelee.webp
 - j24/rubis/assets/rubis-declaration.png
-- Fond validé fourni dans la nouvelle conversation : 1000029117.png (bacs et écrans vides). Maquette : 1000029118.png. Non encore publiés dans le dépôt. Ne pas régénérer. Les textes de la maquette ne sont pas une source fiable des souhaits exacts.
+- Fond validé fourni dans la nouvelle conversation : 1000029117.png (bacs et écrans vides). Maquette : 1000029118.png. Fond publié : j24/commission/assets/commission-fond.png (commit d63147dbd16132442dffbca24803ca8444b6d7fb). Maquette non publiée. Transfert réussi via import Drive de la référence du fichier joint, récupération base64, création du blob Git, arbre, commit et mise à jour de main. Ne pas régénérer. Les textes de la maquette ne sont pas une source fiable des souhaits exacts.
 
 ## Contraintes
 Smartphone, interactions tactiles intégrées au décor, sons et animations. Préserver les épreuves précédentes. Accès Commission seulement si dossier authentifié, state.safirRecovered, state.dispatchVerified et bdn_j24_rubis_v1.complete. Préserver la sauvegarde bdn_2026_j24_v2 et la réinitialisation des trois sauvegardes. Éviter les manipulations complexes de lettres.
 
 ## À faire
-- [ ] Publier le fond original dans j24/commission/assets/.
+- [x] Publier le fond original dans j24/commission/assets/.
 - [ ] Lire visuellement les deux déclarations originales et vérifier le règlement J11.
 - [ ] Programmer et publier la Commission.
 - [ ] Vérifier consultation Rubis et absence de message développeur.
