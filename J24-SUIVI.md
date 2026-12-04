@@ -18,3 +18,6 @@ Règlement papier J11 vérifié visuellement : article 3 — Unicité des décla
 
 ## Déclarations vérifiées sur captures du site
 Safir : Noël paisible avec Rubis et ses humains, douceur, bisous, ficelles, observation des oiseaux. Rubis : Noël chaleureux avec Safir et ses humains, câlins, couvertures douillettes, nombre de croquettes négociable ; exigence explicite : tous les quatre réunis pour Noël. Safir ne qualifie pas explicitement son souhait commun de non négociable. Feuillets proposés : ficelles / observer les oiseaux / Noël avec Rubis et ses humains ; croquettes / câlins et couvertures douillettes / tous les quatre réunis pour Noël. Comparer le souhait commun sans modifier les originaux.
+
+## Prototype Commission implémenté
+Module j24/commission/index.html (e3996d576877a9574ca1c55698a88542cda3a862), accès tableau de bord (522b7dd23dbb9c3f6ec2ec18fa05576874dd0cc2). Comparateur, feuillets, originaux, levier, sons, sélection article 1–4 et déclaration commune provisoire. Lecture de contrôle GitHub effectuée. À tester sur smartphone : accès après retour des archives, glisser-déposer, lisibilité, animations, fusion et reset. Révélation cadeau et impression/tampon animés restent à finaliser ; publication Pages non vérifiée.
