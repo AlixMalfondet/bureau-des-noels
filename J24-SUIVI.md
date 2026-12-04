@@ -33,3 +33,6 @@ Utilisateur confirme V3 animation mécanique fonctionnelle. V4 commits a59761e7c
 
 ## V5 Impression
 Commit 348851818ca5e33f8140eb5abdd95a46e2f39c38 : document imprimé sous machine, fente CSS, animation sortie et tampon, son synthétique, défilement et restauration après actualisation. Syntaxe JS vérifiée. Rendu smartphone non testé. Cadeau final non spécifié dans le suivi : demander destination/nature avant d'écrire l'indice final.
+
+## V6 Finale validée par utilisateur
+Cadeau : lettre physique remise en main propre, indépendamment du lieu. Annexe confidentielle après impression, enveloppe parchemin avec sceau rouge, ouverture tactile et message Safir/Rubis validé. Pas de bouton de fin. Commit 1427f0324bd66e95ab8ba972b34e8bcd3bb9cbab ; reset annexe ajouté au main. Syntaxe JS Commission vérifiée ; rendu smartphone et déploiement à vérifier. Prochaine étape : test intégral.
