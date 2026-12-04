@@ -24,3 +24,6 @@ Module j24/commission/index.html (e3996d576877a9574ca1c55698a88542cda3a862), acc
 
 ## Correction mobile
 Capture utilisateur confirme Commission publiée et sélection fonctionnelle ; débordements des textes des feuillets. Commit 59031b39ce2c292beb094a9a0f4a950f36a7d233 : typographie relative au décor, libellés raccourcis, feuillets parchemin, disparition du bac après sélection, balayage lumineux et impression/tampon CSS. Vérifié dans dépôt, rendu mobile et déploiement de cette révision à confirmer. Révélation cadeau encore à définir.
+
+## Animation mécanique
+Commit 8c8ad1aafd9c8b02f49742ab2c0385f6e170ee38 : superpositions CSS temporaires du levier, engrenage et voyants, cycle 2,8 s ; césures supprimées, libellé Rubis raccourci. Fond original inchangé. Rendu des superpositions et publication à vérifier sur smartphone ; déplacement animé des feuillets et révélation finale restent à faire.
