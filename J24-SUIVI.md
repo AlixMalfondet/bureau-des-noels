@@ -30,3 +30,6 @@ Commit 8c8ad1aafd9c8b02f49742ab2c0385f6e170ee38 : superpositions CSS temporaires
 
 ## V4 Commission
 Utilisateur confirme V3 animation mécanique fonctionnelle. V4 commits a59761e7c4fef00b390ef1c50f1b55e028b7975c et 16e787baf9bd0b3161a9d65781435c98c124caa4 : animation des feuillets aller/retour, messages différenciés, molette laiton tactile, persistance Commission et reset global. Vérification statique uniquement. Impression reste dans fenêtre modale, sortie physique sous machine et révélation cadeau non finalisées. Tester sur smartphone, notamment glisser-déposer, molette, rechargement et reset.
+
+## V5 Impression
+Commit 348851818ca5e33f8140eb5abdd95a46e2f39c38 : document imprimé sous machine, fente CSS, animation sortie et tampon, son synthétique, défilement et restauration après actualisation. Syntaxe JS vérifiée. Rendu smartphone non testé. Cadeau final non spécifié dans le suivi : demander destination/nature avant d'écrire l'indice final.
