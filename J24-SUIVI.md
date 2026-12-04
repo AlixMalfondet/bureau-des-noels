@@ -21,3 +21,6 @@ Safir : Noël paisible avec Rubis et ses humains, douceur, bisous, ficelles, obs
 
 ## Prototype Commission implémenté
 Module j24/commission/index.html (e3996d576877a9574ca1c55698a88542cda3a862), accès tableau de bord (522b7dd23dbb9c3f6ec2ec18fa05576874dd0cc2). Comparateur, feuillets, originaux, levier, sons, sélection article 1–4 et déclaration commune provisoire. Lecture de contrôle GitHub effectuée. À tester sur smartphone : accès après retour des archives, glisser-déposer, lisibilité, animations, fusion et reset. Révélation cadeau et impression/tampon animés restent à finaliser ; publication Pages non vérifiée.
+
+## Correction mobile
+Capture utilisateur confirme Commission publiée et sélection fonctionnelle ; débordements des textes des feuillets. Commit 59031b39ce2c292beb094a9a0f4a950f36a7d233 : typographie relative au décor, libellés raccourcis, feuillets parchemin, disparition du bac après sélection, balayage lumineux et impression/tampon CSS. Vérifié dans dépôt, rendu mobile et déploiement de cette révision à confirmer. Révélation cadeau encore à définir.
