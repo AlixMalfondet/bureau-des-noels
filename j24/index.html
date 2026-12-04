@@ -148,6 +148,7 @@ footer{padding:17px 15px;text-align:center;font-size:12px;color:#b8c5b7;border-t
   <p><strong>Archive S versée au dossier.</strong> Le feuillet original est désormais disponible à la consultation.</p>
   <button type="button" id="viewSafirDeclaration" class="secondary full">📜 Examiner la déclaration récupérée</button>
 </div>
+<div id="rubisRecoveredPanel" class="archive-result" hidden><p><strong>Archive R versée au dossier.</strong> Le feuillet original est désormais disponible à la consultation.</p><button type="button" id="viewRubisDeclaration" class="secondary full">📜 Examiner la déclaration de Rubis</button></div>
 <details class="services"><summary>Consulter les autres services du Bureau</summary>
 <div class="service-grid">
 <button type="button" class="service" data-module="archives"><strong>📁 Registre</strong><small>Déclarations déposées</small><span class="flag" data-flag="archives">À consulter</span></button>
@@ -158,7 +159,7 @@ footer{padding:17px 15px;text-align:center;font-size:12px;color:#b8c5b7;border-t
 <div class="service locked"><strong>🗂️ Clôture</strong><small>Décision en attente</small><span class="flag">Suspendue</span></div>
 </div>
 </details>
-<p class="small muted">Version de préparation : les deux enquêtes confidentielles et le dénouement seront intégrés après leurs tests.</p>
+
 </section>
 <section id="module" hidden>
 <div class="toolbar"><button id="moduleBack" type="button" class="secondary">← Archives</button><span class="eyebrow">BN-2026-F024</span></div>
@@ -179,6 +180,7 @@ footer{padding:17px 15px;text-align:center;font-size:12px;color:#b8c5b7;border-t
     <p>Original authentifié · Archive S · Dossier BN-2026-F024. L'annexe relative aux conditions essentielles reste scellée en attente du rapprochement des deux déclarations.</p>
   </div>
 </div>
+<div id="rubisDocLayer" class="doc-bg" hidden><div class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="rubisDocTitle"><div class="toolbar"><h2 id="rubisDocTitle">Déclaration de Rubis</h2><button id="closeRubisDoc" class="secondary" type="button">Fermer ✕</button></div><img src="rubis/assets/rubis-declaration.png" alt="Déclaration originale de Rubis" loading="lazy"><p>Original authentifié · Archive R · Dossier BN-2026-F024.</p></div></div>
 <div id="resetDialog" class="modal-bg" hidden>
 <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle"><h2 id="resetTitle">Recommencer la procédure ?</h2>
 <p>Seule la progression du J24 sera effacée sur ce navigateur. L'aventure du J14 ne sera pas modifiée.</p>
@@ -206,6 +208,7 @@ function show(id){SCREENS.forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0);if
 function renderFolder(){const opened=state.folderOpened;$("openFolder").classList.toggle("opened",opened);$("openFolder").disabled=opened;$("openFolder").setAttribute("aria-expanded",String(opened));$("reveal").hidden=!opened;$("folderPrompt").textContent=opened?"Pièces accessibles":"Touchez la chemise pour l'ouvrir.";}
 function renderSafir(){
  let r=false;try{r=JSON.parse(localStorage.getItem("bdn_j24_rubis_v1")||"{}").complete===true}catch{} $("rubisFlag").textContent=r?"✓ Archive R authentifiée · Revenir au tri":"Examiner cette archive";$("startRubis").classList.toggle("recovered",r);
+ $("rubisRecoveredPanel").hidden=!r;
  const recovered=state.safirRecovered;
  $("startSafir").classList.toggle("recovered",recovered);
  $("safirFlag").textContent=recovered?"✓ Archive S authentifiée · Revenir au bureau":"Examiner cette archive";
@@ -249,6 +252,10 @@ $("safirDocLayer").addEventListener("keydown",e=>{
  if(e.key==="Escape"){e.preventDefault();$("closeSafirDoc").click();}
  if(e.key==="Tab"){const a=[$("closeSafirDoc")];if(a.length===1){e.preventDefault();a[0].focus();}}
 });
+$("viewRubisDeclaration").onclick=()=>{if(!state.authenticated||$("rubisRecoveredPanel").hidden)return;$("rubisDocLayer").hidden=false;$("closeRubisDoc").focus();};
+$("closeRubisDoc").onclick=()=>{$("rubisDocLayer").hidden=true;$("viewRubisDeclaration").focus();};
+$("rubisDocLayer").onclick=e=>{if(e.target===$("rubisDocLayer"))$("closeRubisDoc").click();};
+$("rubisDocLayer").onkeydown=e=>{if(e.key==="Escape")$("closeRubisDoc").click();if(e.key==="Tab"){e.preventDefault();$("closeRubisDoc").focus();}};
 const MODELS=[["a","round","j15"],["b","heart","j15"],["c","star","j20"],["d","heart","j20"],["e","round","j20"],["f","star","j15"]];
 const dispatchValid=ids=>ids.length===2&&ids.includes("b")&&ids.includes("e");
 function ornament(shape,photo){
@@ -289,7 +296,7 @@ function closeReset(){$("resetDialog").hidden=true;if(previousFocus&&typeof prev
 $("resetCancel").addEventListener("click",closeReset);
 $("resetDialog").addEventListener("click",e=>{if(e.target===$("resetDialog"))closeReset();});
 $("resetDialog").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();closeReset();}if(e.key==="Tab"){const a=[$("resetConfirm"),$("resetCancel")],i=a.indexOf(document.activeElement);if(!e.shiftKey&&i===1){e.preventDefault();a[0].focus();}else if(e.shiftKey&&i===0){e.preventDefault();a[1].focus();}}});
-$("resetConfirm").addEventListener("click",()=>{closeReset();state=fresh();if(storage)try{localStorage.removeItem(KEY);localStorage.removeItem(SAFIR_KEY);localStorage.removeItem("bdn_j24_rubis_v1");}catch(e){storage=false;$("storageNotice").hidden=false;}$("safirFrame").removeAttribute("src");$("safirLayer").hidden=true;$("safirDocLayer").hidden=true;document.body.classList.remove("in-safir");renderSafir();$("suffix").value="";$("loginError").textContent="";$("hint").hidden=true;$("hintBtn").setAttribute("aria-expanded","false");show("login");});
+$("resetConfirm").addEventListener("click",()=>{closeReset();state=fresh();if(storage)try{localStorage.removeItem(KEY);localStorage.removeItem(SAFIR_KEY);localStorage.removeItem("bdn_j24_rubis_v1");}catch(e){storage=false;$("storageNotice").hidden=false;}$("safirFrame").removeAttribute("src");$("safirLayer").hidden=true;$("safirDocLayer").hidden=true;$("rubisDocLayer").hidden=true;document.body.classList.remove("in-safir");renderSafir();$("suffix").value="";$("loginError").textContent="";$("hint").hidden=true;$("hintBtn").setAttribute("aria-expanded","false");show("login");});
 try{
  const game=JSON.parse(localStorage.getItem(SAFIR_KEY)||"null");
  if(game&&game.version===1&&game.complete===true&&state.authenticated&&!state.safirRecovered){state.safirRecovered=true;save();}
