@@ -27,3 +27,6 @@ Capture utilisateur confirme Commission publiée et sélection fonctionnelle ; d
 
 ## Animation mécanique
 Commit 8c8ad1aafd9c8b02f49742ab2c0385f6e170ee38 : superpositions CSS temporaires du levier, engrenage et voyants, cycle 2,8 s ; césures supprimées, libellé Rubis raccourci. Fond original inchangé. Rendu des superpositions et publication à vérifier sur smartphone ; déplacement animé des feuillets et révélation finale restent à faire.
+
+## V4 Commission
+Utilisateur confirme V3 animation mécanique fonctionnelle. V4 commits a59761e7c4fef00b390ef1c50f1b55e028b7975c et 16e787baf9bd0b3161a9d65781435c98c124caa4 : animation des feuillets aller/retour, messages différenciés, molette laiton tactile, persistance Commission et reset global. Vérification statique uniquement. Impression reste dans fenêtre modale, sortie physique sous machine et révélation cadeau non finalisées. Tester sur smartphone, notamment glisser-déposer, molette, rechargement et reset.
