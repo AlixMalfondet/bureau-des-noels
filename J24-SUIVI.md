@@ -1,0 +1,14 @@
+# J24 — Suivi de développement (4 décembre 2026)
+Dossier BN-2026-F024. Site https://alixmalfondet.github.io/bureau-des-noels/j24/ ; code j24/index.html ; smartphone exclusivement.
+## État
+Identification, rapprochement des suspensions, Safir et trieuse Rubis implémentés. Rubis validée par utilisateur. Ne pas refaire ces épreuves.
+Audit du code main effectué. Commit 99b5ba1b54ad6e748c3bd1a9bc6fd242d9607e64 : consultation Rubis ajoutée au tableau de bord après authentification, message de préparation retiré. Tests navigateur et publication Pages encore à vérifier.
+## Commission validée (à programmer)
+Accès après authentification du dossier, récupération des deux archives et rapprochement des suspensions. Conditions existantes state.safirRecovered, localStorage bdn_j24_rubis_v1.complete, state.dispatchVerified.
+Machine steampunk : retrouver automatiquement les originaux, ouvrir les annexes, manipuler les feuillets et introduire les deux exigences indispensables dans le comparateur, actionner la machine (animation et sons). Mauvais feuillets : analyse non concluante sans solution. Compatibilité confirmée puis fusion suspendue faute d'autorisation. Consulter règlement papier J11 et sélectionner article via molette mécanique. Fusion animée, impression déclaration commune, tampon, révélation et cadeau. Pas de bouton de fin avant découverte du cadeau.
+## Ressources et blocages
+Originaux : j24/test-safir/assets/safir-declaration-revelee.webp et j24/rubis/assets/rubis-declaration.png (présence Rubis confirmée). Vérifier visuellement textes exacts et règlement J11 (article 3 supposé, non vérifié). Fond Commission déjà validé, à fournir par utilisateur, ne pas régénérer.
+## Narration
+Deux déclarations pour même foyer et Noël. Suspensions J15 et J20, bordereau J20. Les chats souhaitent essentiellement passer Noël tous ensemble.
+## Suite
+Récupérer fond et textes exacts, programmer Commission, tester smartphone, développer révélation finale, tester parcours complet et réinitialisation, vérifier Pages, finaliser supports imprimables. Actualiser ce fichier après chaque étape. Préserver illustrations et sauvegardes locales. Favoriser manipulations intégrées au décor, éviter questionnaires et textes inutilement complexes.
