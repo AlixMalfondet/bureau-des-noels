@@ -15,3 +15,6 @@ Récupérer fond et textes exacts, programmer Commission, tester smartphone, dé
 
 ## Vérifications complémentaires
 Règlement papier J11 vérifié visuellement : article 3 — Unicité des déclarations, autorise la fusion des déclarations recevables sous réserve de la compatibilité de leurs exigences indispensables. Molette 1 à 4, réponse 3. Article 4 justifie la confirmation officielle. Ne pas publier le règlement ni son texte sur le site. Fond validé présent dans j24/commission/assets/commission-fond.png (copie identique fond.png). Textes des déclarations encore à vérifier visuellement. Lecture GitHub filtrée privilégiée pour éviter la saturation du contexte.
+
+## Déclarations vérifiées sur captures du site
+Safir : Noël paisible avec Rubis et ses humains, douceur, bisous, ficelles, observation des oiseaux. Rubis : Noël chaleureux avec Safir et ses humains, câlins, couvertures douillettes, nombre de croquettes négociable ; exigence explicite : tous les quatre réunis pour Noël. Safir ne qualifie pas explicitement son souhait commun de non négociable. Feuillets proposés : ficelles / observer les oiseaux / Noël avec Rubis et ses humains ; croquettes / câlins et couvertures douillettes / tous les quatre réunis pour Noël. Comparer le souhait commun sans modifier les originaux.
